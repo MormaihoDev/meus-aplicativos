@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Meus aplicativos</title>
+<style>
+:root{--fundo:#f3f5f1;--folha:#fff;--tinta:#18231d;--leve:#59665e;--linha:#d8dfd8;--acao:#17613f;--acao-t:#fff;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--fundo:#111713;--folha:#19211c;--tinta:#e9efe9;--leve:#9daba1;--linha:#2c3830;--acao:#7fd3a4;--acao-t:#0d2417}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--tinta);font:16px/1.5 "Segoe UI",Roboto,system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:40px 16px 64px}
+h1{font-size:2rem;line-height:1.15;letter-spacing:-.02em;margin:0 0 6px}
+.sub{color:var(--leve);margin:0 0 32px}
+section{margin:0}
+h2{font-size:1rem;margin:28px 0 10px}
+ul{list-style:none;margin:0;padding:0;background:var(--folha);border:1px solid var(--linha);border-radius:14px}
+li{display:flex;align-items:center;gap:14px;padding:16px}
+li+li{border-top:1px solid var(--linha)}
+.icone{width:52px;height:52px;flex:none;border-radius:12px;object-fit:contain}
+.letra{display:grid;place-items:center;background:var(--linha);font-size:1.4rem;font-weight:600}
+.info{flex:1;min-width:0}
+.nome{font-weight:600;overflow-wrap:anywhere}
+.meta{color:var(--leve);font-size:.875rem;font-variant-numeric:tabular-nums}
+.desc{margin:4px 0 0;font-size:.9375rem;white-space:pre-line;overflow-wrap:anywhere}
+.baixar{flex:none;background:var(--acao);color:var(--acao-t);text-decoration:none;font-weight:600;padding:11px 18px;border-radius:10px}
+.baixar:hover{filter:brightness(1.1)}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--acao);outline-offset:3px}
+.vazio{background:var(--folha);border:1px dashed var(--leve);border-radius:14px;padding:28px 20px}
+details{margin-top:32px;color:var(--leve)}
+summary{cursor:pointer;color:var(--tinta)}
+@media (max-width:460px){li{flex-wrap:wrap}.baixar{width:100%;text-align:center}}
+</style>
+</head>
+<body><main>
+<h1>Meus aplicativos</h1>
+<p class="sub">{{SUB}}</p>
+{{LISTA}}
+<details><summary>O aparelho avisou que o arquivo é desconhecido?</summary>
+<p><b>Windows:</b> clique em “Mais informações” e depois em “Executar assim mesmo”.</p>
+<p><b>Android:</b> ao abrir o APK, permita que o navegador instale aplicativos desconhecidos e volte.</p>
+<p>O aviso aparece porque são versões de teste sem assinatura de loja. Continue só se o aplicativo for seu.</p>
+</details>
+<script>
+// O sistema de quem visita aparece primeiro.
+var s=/Android/.test(navigator.userAgent)?"Android":/Windows/.test(navigator.userAgent)?"Windows":"";
+var g=s&&document.querySelector('section[data-sistema="'+s+'"]');
+if(g)g.parentNode.insertBefore(g,g.parentNode.querySelector("section"));
+</script>
+</main></body></html>
